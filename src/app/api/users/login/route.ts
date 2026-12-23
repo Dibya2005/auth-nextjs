@@ -1,4 +1,3 @@
-
 import { connectDB } from "@/src/dbConfig/dbConfig"
 import User from "@/src/models/userModel"
 //deal req and res
@@ -14,7 +13,7 @@ export async function POST(req:NextRequest){
     //find user exist or not
     const user=await User.findOne({email})
     if(!user){
-      return NextResponse.json({error:"USer does not exist"},{status:400})
+      return NextResponse.json({error:"USer does not exist"},{status:400})}
       const validPassword=await bcryptjs.compare(password,user.password)
       //passwoird coming from req.body and password in db
       if(!validPassword){
@@ -34,7 +33,7 @@ export async function POST(req:NextRequest){
 
       }
       //create token
-      const token=await jwt.sign(tokenData,process.env.TOKEN_SECRET!,{expiry:"1h"}) //token secret is have or not we not sure so exclemetory sign
+      const token=await jwt.sign(tokenData,process.env.TOKEN_SECRET!,{expiresIn:"1h"}) //token secret is have or not we not sure so exclemetory sign
       const res=NextResponse.json({
         message:"Login Successful",
         success:true
@@ -44,10 +43,6 @@ export async function POST(req:NextRequest){
         httpOnly:true
       })
       return res;
-      
-      
-
-    }
 
   }
   catch(err:any){
