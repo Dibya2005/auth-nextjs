@@ -4,6 +4,8 @@ import User from "@/src/models/userModel"
 //deal req and res
 import { NextRequest, NextResponse } from "next/server"
 import bcryptjs from "bcryptjs"
+import { sendEmail } from "@/src/helpers/mailer"
+import { verify } from "crypto"
 
 export async function POST(req: NextRequest) {
   try {
@@ -40,7 +42,8 @@ export async function POST(req: NextRequest) {
     const savedUser = await newUser.save();
 
     console.log(savedUser)
-
+//send an verification email
+await sendEmail({email,emailType:"VERIFY",userId:savedUser._id})
     return NextResponse.json(
       {
         message: "user created successfully",

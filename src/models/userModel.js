@@ -30,6 +30,6 @@ const userSchema=new mongoose.Schema({
   verifyTokenExpiry:Date,
 
 })
-const User=mongoose.model.user || mongoose.model('User',userSchema)
+const User = mongoose.models.User || mongoose.model("User", userSchema);
 //if user model already exists then use that otherwise create a new one
 export default User;
