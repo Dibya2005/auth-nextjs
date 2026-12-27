@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server"
 export function middleware(request: NextRequest) {
   const path=request.nextUrl.pathname;
   //check the public path
-  const isPublicPath=path==='/login' || path==='/signup'
+  const isPublicPath=path==='/login' || path==='/signup' || path=='/verifyemail'
 
 //get the token
     const token = request.cookies.get("token")?.value|| "" //might be there or not be there
@@ -43,6 +43,9 @@ export const config = {
       "/",
         "/profile/:path*",
         "/login",
-        "/signup"
+        "/signup",
+        "/verifyemail"
     ]
 }
+
+//forgot password  api for this
