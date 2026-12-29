@@ -83,6 +83,9 @@ const Login = () => {
       <Link href="/signup" className="mt-2 text-blue-600 hover:underline">
         Visit signup page
       </Link>
+      <Link href="/forgotpassword" className="mt-2 text-sm text-blue-600 hover:underline">
+  Forgot password?
+</Link>
     </div>
   )
 }

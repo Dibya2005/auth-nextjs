@@ -1,51 +1,35 @@
-
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
-  const path=request.nextUrl.pathname;
-  //check the public path
-  const isPublicPath=path==='/login' || path==='/signup' || path=='/verifyemail'
+  const path = request.nextUrl.pathname;
 
-//get the token
-    const token = request.cookies.get("token")?.value|| "" //might be there or not be there
-    //if the path is public and you get the token so should not visit login
-    if(isPublicPath && token){
-      return NextResponse.redirect(new URL('/',request.nextUrl))
-      
+  const isPublicPath =
+    path === "/login" ||
+    path === "/signup" ||
+    path === "/verifyemail" ||
+    path === "/forgotpassword" ||
+    path === "/resetpassword";
 
+  const token = request.cookies.get("token")?.value || "";
 
-    // const path = request.nextUrl.pathname
+  if (isPublicPath && token) {
+    return NextResponse.redirect(new URL("/", request.nextUrl));
+  }
 
-    // // If user is not logged in
-    // if (!token && path.startsWith("/profile")) {
-    //     return NextResponse.redirect(
-    //         new URL("/login", request.url)
-    //     )
-    }
-    if (!token && !isPublicPath) {
-        return NextResponse.redirect(
-            new URL("/login", request.nextUrl)
-        )
-      }
-//     // If user is already logged in
-//     if (token && path.startsWith("/login")) {
-//         return NextResponse.redirect(
-//             new URL("/profile", request.url)
-//         )
-//     }
-
-//     return NextResponse.next()
-// }
-    }
-
-export const config = {
-    matcher: [
-      "/",
-        "/profile/:path*",
-        "/login",
-        "/signup",
-        "/verifyemail"
-    ]
+  if (!isPublicPath && !token) {
+    return NextResponse.redirect(new URL("/login", request.nextUrl));
+  }
 }
 
-//forgot password  api for this
+export const config = {
+  matcher: [
+    "/",
+    "/profile/:path*",
+    "/login",
+    "/signup",
+    "/verifyemail",
+    "/forgotpassword",
+    "/resetpassword",
+  ],
+};
